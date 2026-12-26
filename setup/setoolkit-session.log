@@ -1,0 +1,85 @@
+# Sessão do setoolkit - Tentativa de clonagem do Facebook
+
+## Contexto
+
+Este documento registra a execução do setoolkit para criação de página falsa de captura de senhas do Facebook, conforme desafio da DIO.
+
+## Commands Executados
+
+```
+set:webattack> IP address for the POST back in Harvester/Tabnabbing [192.168.0.112]: 
+[-] SET supports both HTTP and HTTPS
+[-] Example: http://www.thisisafakesite.com
+set:webattack> Enter the url to clone: http://www.facebook.com
+
+[*] Cloning the website: https://login.facebook.com/login.php                                                                                                                                                                              
+[*] This could take a little bit...                                                                                                                                                                                                        
+[*] Error. Unable to clone this specific site. Check your internet connection.
+```
+
+## Problema Encontrado
+
+O setoolkit não conseguiu clonar o site Facebook devido a:
+
+1. **Problema de conexão**: O erro sugere verificar a conexão com a internet
+2. **Restrições do site**: O Facebook pode ter medidas contra scraping/cloning
+3. **Configuração de rede**: O IP 192.168.0.112 pode não estar disponível ou configurado corretamente
+
+## Solução de Problemas
+
+### Verificar conexão de rede
+
+```bash
+# Testar conectividade
+ping -c 3 www.facebook.com
+
+# Verificar interface de rede
+ifconfig
+# ou
+ip addr show
+
+# Testar resolução DNS
+nslookup www.facebook.com
+```
+
+### Alternativas
+
+1. **Usar HTTPS em vez de HTTP**:
+   ```
+   set:webattack> Enter the url to clone: https://www.facebook.com
+   ```
+
+2. **Especificar IP corretamente**:
+   - Certifique-se de que o IP da POST back corresponde à sua interface de rede
+   - Use o IP público ou configure o encaminhamento de porta adequado
+
+3. **Verificar versão do setoolkit**:
+   ```bash
+   setoolkit --version
+   apt-get install --reinstall setoolkit
+   ```
+
+### Configuração recomendada para ambiente de laboratório
+
+```bash
+sudo su
+setoolkit
+1. Social-Engineering Attacks
+2. Website Attack Vector
+3. Credential Harvesting (Page Credential Harvesting)
+99. Custom Page
+# ou tentar o método Site Cloner com HTTP simples
+```
+
+## Considerações Éticas
+
+- Testar apenas em ambiente próprio (laboratório Kali Linux)
+- Não usar credenciais capturadas para acesso não autorizado
+- Este é um ambiente de aprendizado controlado
+
+## Próximos Passos
+
+1. Verificar conectividade de rede
+2. Tentar novamente com configurações ajustadas
+3. Documentar capturas de tela bem-sucedidas na pasta `images/`
+4. Registrar variações de configuração no `setup/`
