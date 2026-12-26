@@ -1,0 +1,17 @@
+# Logs
+*.log
+out/
+*.pcap
+
+# Temporary files
+*.tmp
+
+# Setoolkit temporary configurations
+set-config-*.txt
+
+# Binary outputs
+*.bin
+
+# OS specific
+.DS_Store
+Thumbs.db
