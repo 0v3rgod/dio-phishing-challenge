@@ -92,4 +92,31 @@ com o site-alvo:
 
 Detalhes, saída do terminal e conclusão em
 [setup/diagnostico-erro-clonagem.md](./setup/diagnostico-erro-clonagem.md).
-As capturas de tela do processo ficam na pasta [`images/`](./images/).
+
+#### Capturas de tela
+
+**Menu inicial do SET** (entrada inicial no módulo errado, corrigida depois):
+
+![Menu inicial do setoolkit](./images/01-setoolkit-menu-inicial.jpg)
+
+**Módulo Spear-Phishing / lista de payloads** (caminho descartado):
+
+![Lista de payloads do Spear-Phishing](./images/02-setoolkit-spear-phishing-payloads.jpg)
+
+**Caminho correto:** Website Attack Vectors → Credential Harvester →
+Site Cloner, com o prompt do IP de POST back (`192.168.0.112`):
+
+![Credential Harvester e Site Cloner](./images/03-setoolkit-credential-harvester.jpg)
+
+**Erro ao clonar o Facebook:**
+
+![Erro Unable to clone this specific site](./images/04-setoolkit-erro-clonar-facebook.jpg)
+
+**Rede do VirtualBox em modo Bridged** (`wlp62s0`, cabo virtual conectado):
+
+![Configuração de rede Bridged no VirtualBox](./images/05-virtualbox-rede-bridged.png)
+
+**Diagnóstico no terminal:** `example.com` responde HTTP 200, o login do
+Facebook responde HTTP 400:
+
+![Diagnóstico com curl 200 vs 400](./images/06-diagnostico-curl-example-200-facebook-400.jpg)
