@@ -75,6 +75,21 @@ diophishing/
 7. Obtendo o endereço da máquina: `ifconfig`
 8. URL para clone: `http://www.facebook.com`
 
-### Resultados
+### Resultados e diagnóstico
 
-![Alt text](./images/capture.png "Optional title")
+Na tentativa de clonagem do Facebook (`http://www.facebook.com`), o SET
+retornou o erro genérico `Unable to clone this specific site. Check your
+internet connection.`
+
+Diagnóstico feito dentro do Kali para separar problema de rede de problema
+com o site-alvo:
+
+- `curl -I https://example.com/` → **HTTP/2 200** (internet OK, adapter
+  *Bridged* do VirtualBox OK)
+- `curl -I https://login.facebook.com/login.php` → **HTTP/2 400** (o login
+  atual exige JavaScript/cookies/verificação anti-bot e não é clonável pelo
+  método simples do SET, como era na época do roteiro do curso)
+
+Detalhes, saída do terminal e conclusão em
+[setup/diagnostico-erro-clonagem.md](./setup/diagnostico-erro-clonagem.md).
+As capturas de tela do processo ficam na pasta [`images/`](./images/).
